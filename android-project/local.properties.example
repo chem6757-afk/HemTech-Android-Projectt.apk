@@ -1,0 +1,11 @@
+## Point Gradle to the Android SDK folder you downloaded on your computer.
+## Rename this file to local.properties and uncomment the line for your OS:
+
+# Windows example:
+# sdk.dir=C\:\\Users\\YOUR_NAME\\AppData\\Local\\Android\\Sdk
+
+# macOS example:
+# sdk.dir=/Users/YOUR_NAME/Library/Android/sdk
+
+# Linux example:
+# sdk.dir=/home/YOUR_NAME/Android/Sdk

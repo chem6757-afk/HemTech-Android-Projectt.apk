@@ -1,0 +1,6 @@
+{
+  "name": "HemTech",
+  "description": "Your Success, Our Mission. Uttarakhand competitive examination preparation platform in Hindi & English with interactive Android Emulator Preview, Admin Portal, and Kotlin/Jetpack Compose source project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
