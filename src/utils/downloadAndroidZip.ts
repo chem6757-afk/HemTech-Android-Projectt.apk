@@ -27,9 +27,8 @@ export async function downloadAndroidProjectZip(): Promise<void> {
   }
 
   const zip = new JSZip();
-  const root = zip.folder('HemTech-Android');
   for (const file of data.files) {
-    root?.file(file.path, file.content);
+    zip.file(file.path, file.content);
   }
   const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });
   triggerBlobDownload(blob, 'HemTech-Android-Project.zip');

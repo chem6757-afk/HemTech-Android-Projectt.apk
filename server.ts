@@ -1032,9 +1032,8 @@ async function startServer() {
       return;
     }
     const zip = new JSZip();
-    const rootFolder = zip.folder('HemTech-Android');
     for (const file of files) {
-      rootFolder?.file(file.relPath, fs.readFileSync(file.fullPath));
+      zip.file(file.relPath, fs.readFileSync(file.fullPath));
     }
     const buffer = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });
     res.setHeader('Content-Type', 'application/zip');

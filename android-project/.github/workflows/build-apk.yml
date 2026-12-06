@@ -26,11 +26,26 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Locate Android Project Directory
+        id: locate
+        run: |
+          if [ -f "settings.gradle.kts" ]; then
+            echo "dir=." >> $GITHUB_OUTPUT
+          elif [ -f "HemTech-Android/settings.gradle.kts" ]; then
+            echo "dir=HemTech-Android" >> $GITHUB_OUTPUT
+          elif [ -f "android-project/settings.gradle.kts" ]; then
+            echo "dir=android-project" >> $GITHUB_OUTPUT
+          else
+            FOUND=$(find . -maxdepth 3 -name "settings.gradle.kts" | head -n 1 | xargs dirname)
+            echo "dir=${FOUND:-.}" >> $GITHUB_OUTPUT
+          fi
+
       - name: Build Debug APK
-        run: gradle assembleDebug
+        working-directory: ${{ steps.locate.outputs.dir }}
+        run: gradle assembleDebug --no-daemon
 
       - name: Upload HemTech APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: HemTech-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ${{ steps.locate.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
